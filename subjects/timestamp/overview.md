@@ -42,14 +42,14 @@ In the 4th century AD, the Roman emperor Constantine the Great issued an imperia
 
 It was also a lie. Constantine never issued such a decree in the fourth century. Using early linguistic analysis techniques, in the fourteenth century the Donation of Constantine was conclusively established as a forgery. The true details of its creation are unclear, but it was likely produced during the eighth century, either to justify expansion of papal power or as a ploy in internal church politics.
 
-When archivists work to preserve history, much of the focus is on preserving genuine versions of historical texts - protecting them against decay, theft, or accidental destruction. While detecting forgeries is also important, it has largely been a secondary consideration. This is because, historically, producing a good forgery is expensive. Why? 
+When archivists work to preserve history, much of the focus is on preserving genuine versions of historical texts - protecting them against decay, loss, theft, or accidental destruction. While detecting forgeries is also important, it has largely been a secondary consideration. This is because, historically, producing a good forgery is expensive. Why? 
 1. Physical documents inherently age, and the signs of age are difficult to fake.
 2. Choosing the exact contents of a convincing forgery requires expertise and time, an expensive combination.
 3. A false historical document may conflict with existing, genuine historical documents.
 
 E.g., If China wants to claim that Tibet was always a vassal state, they have to make fake scrolls or whatever, use historical experts to write the fake, and still the utility is limited because of the existence of many genuine historical documents that refer to Tibet as a foreign nation.
 
-E.g., Creating the original version of the Donation of Constantine required an expert to write it. And the power of the Catholic church to disseminate it widely. And it was eventually found to be a forgery because it got some historical facts about the church in the 4th century wrong, and used language which did not match the language used in other documents of the period.
+E.g., Creating the original version of the Donation of Constantine required an expert to write it. And the power of the Catholic church to disseminate it widely. And it was eventually found to be a forgery because it got some historical facts about the 4th century church wrong, and used language which did not match other documents of the period.
 
 But producing forgeries of important historical documents is becoming much cheaper, and this trend will continue. Here are some reasons why:
 
@@ -100,7 +100,16 @@ In addition to the Merkle tree file, Amber automatically constructs a text file 
 
 After creating the Merkle tree and the explanatory text file, Amber writes a 76-byte message to the Bitcoin blockchain via an OP_RETURN script. The message contains an 8-byte ASCII identifier which is listed in the explanatory document, a 4-byte integer encoding the number of leaves in the Merkle tree, the 32-byte root hash of the Merkle tree, and the 32-byte double SHA256 hash of the explanatory document.
 
-Taken together, the Merkle tree file, the explanatory file, and the blockchain message comprise the secure timestamp of the corpus. For a more detailed description, you can check out the explanatory document for any of the secure timestamps I have already made: [1](timestamps/pgtimestamp.md), [2](timestamps/kagglenews.md), [3](timestamps/timemag.md).
+Taken together, the Merkle tree file, the explanatory file, and the blockchain message comprise the secure timestamp of the corpus. That is to say, the inherently-timestamped, untamperable blockchain message certifies that the Merkle tree root and the explanatory file existed, and the Merkle tree certifies that each text existed. We can be sure of the timestamp as long as the following conditions hold:
+1. The timestamped corpus, along with the Merkle tree and explanatory files, survives.
+2. Finding a SHA256 hash collision remains computationally infeasible.
+3. The blockchain message remains readable and provably unaltered (i.e., the blockchain is not edited in some kind of 51% attack).
+
+For a detailed discussion of how to extend the usefulness of the timestamp beyond the point where 2. or 3. no longer hold, see [Technical Addendum: Extending the lifetime of secure timestamps](timestamp_longevity).
+
+For an explanation of how Amber differs from existing archival and legal tools used to establish document authenticity or age, see [Technical Addendum: What makes Amber different from other tools?](timestamp_difference)
+
+For a more detailed description of Amber's design, you can check out the explanatory document for any of the secure timestamps I have already made: [1](timestamps/pgtimestamp.md), [2](timestamps/kagglenews.md), [3](timestamps/timemag.md), [4](timestamps/wiki2020en.md), [5](timestamps/wiki2026en.md).
 
 The next few sections are a non-technical summary of the above points. Skip ahead to [Limitations of Secure Timestamps](#limitations-of-secure-timestamps).
 

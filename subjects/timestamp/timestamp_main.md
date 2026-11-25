@@ -11,7 +11,7 @@ The goal of this project is to create an easy-to-use, free, open-source software
 
 
 ## Learn More
-[This overview](overview.md) explains why timestamping data is urgently necessary, how we can do it with existing, well-tested, low-cost computer science techniques, and how you can help.
+[This overview](overview.md) explains why timestamping data is urgently necessary, how we can do it with existing, well-tested, low-cost computer science techniques, and how you can help. See also [Technical Addendum: Extending the lifetime of secure timestamps](timestamp_longevity) and [Technical Addendum: What makes Amber different from other tools?](timestamp_difference)
 
 ## Project Status
 To date, I have made several secure timestamps of culturally- and historically-relevant corpuses (see below). 
